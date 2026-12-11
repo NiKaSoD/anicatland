@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AniCat Land — гайд для игроков</title>
+<meta name="description" content="Как зайти на AniCat Land, команды и возможности сервера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1020; --bg2:#15172b; --card:#1b1e36; --card2:#22264a; --line:#2c3060;
+  --text:#ecebff; --muted:#a3a6c8; --dim:#6f739a;
+  --pink:#ff7ac6; --violet:#9b7bff; --mint:#5fe0b0; --gold:#ffcf5a; --red:#ff6b7d;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pink)}
+code,.cmd{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* hero */
+header.hero{position:relative;overflow:hidden;padding:56px 0 40px;
+  background:radial-gradient(900px 400px at 85% -10%,rgba(155,123,255,.35),transparent 60%),
+             radial-gradient(700px 360px at -5% 10%,rgba(255,122,198,.25),transparent 60%),var(--bg)}
+.paws{position:absolute;inset:0;opacity:.06;pointer-events:none;
+  background-image:radial-gradient(circle at 20px 20px,#fff 6px,transparent 7px),radial-gradient(circle at 34px 10px,#fff 4px,transparent 5px),radial-gradient(circle at 8px 8px,#fff 4px,transparent 5px);
+  background-size:90px 90px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:18px 0 10px;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:620px;margin:0}
+
+.join{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
+.addr{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.addr .lbl{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px}
+.tag.java{background:rgba(255,207,90,.15);color:var(--gold)}
+.tag.be{background:rgba(95,224,176,.15);color:var(--mint)}
+.copyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.copyrow .v{font-family:"JetBrains Mono",monospace;font-size:clamp(15px,4.3vw,18px);white-space:nowrap}
+.copy{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:10px;padding:7px 11px;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--violet)}
+.copy.ok{border-color:var(--mint);color:var(--mint)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(15,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;gap:10px;align-items:center;padding:10px 0}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);
+  padding:10px 12px 10px 38px;font:500 15px Manrope,system-ui,sans-serif;outline:none}
+.search input:focus{border-color:var(--violet)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.chips a:hover{color:var(--text);border-color:var(--violet)}
+
+/* sections */
+main{padding:24px 0 60px}
+section{margin:34px 0}
+h2{font-family:Unbounded,sans-serif;font-weight:500;font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--card2)}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:6px 0;color:var(--muted)}
+.card ol,.card ul{margin:6px 0;padding-left:20px;color:var(--muted)}
+.card li{margin:4px 0}
+.card b,.card strong{color:var(--text)}
+kbd{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--card2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--text)}
+.note{border-left:3px solid var(--gold);background:rgba(255,207,90,.07);padding:10px 14px;border-radius:0 12px 12px 0;color:var(--muted);margin-top:12px}
+.note.mint{border-color:var(--mint);background:rgba(95,224,176,.07)}
+
+/* commands */
+.cmds{display:flex;flex-direction:column;gap:8px}
+.c{display:grid;grid-template-columns:minmax(200px,300px) 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.c .cmd{color:var(--pink);font-size:14px;word-break:break-word}
+.c .cmd i{color:var(--violet);font-style:normal}
+.c .d{color:var(--muted);font-size:15px}
+.c .alias{display:block;color:var(--dim);font-size:12px;margin-top:2px;font-family:Manrope,system-ui,sans-serif}
+.c .copy{padding:5px 9px;font-size:12px}
+.group-title{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:18px 0 8px}
+.hidden{display:none!important}
+#nores{display:none;text-align:center;color:var(--muted);padding:40px 0}
+
+/* recipe */
+.recipe{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cgrid{display:grid;grid-template-columns:repeat(3,74px);gap:6px;background:#2a2d52;padding:8px;border-radius:12px}
+.slot{height:74px;border-radius:8px;background:#3a3e6e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;text-align:center;line-height:1.2;color:var(--text);padding:4px}
+.slot span{font-size:22px;line-height:1;margin-bottom:4px}
+.arrow{font-size:30px;color:var(--dim)}
+.result{width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,#3b7a57,#2b5d43);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700}
+.result span{font-size:30px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat .n{font-family:Unbounded,system-ui,sans-serif;font-size:22px}
+.stat .t{color:var(--muted);font-size:13px}
+
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:26px 0 40px;text-align:center}
+.totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:20px;cursor:pointer;opacity:0;transition:.2s;pointer-events:none}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:640px){
+  .c{grid-template-columns:1fr auto;}
+  .c .d{grid-column:1/-1;order:3}
+  .cgrid{grid-template-columns:repeat(3,62px)}
+  .slot{height:62px;font-size:10px}
+  h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="paws"></div>
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>Java и Bedrock · можно играть с телефона</span>
+    <h1><span class="grad">AniCat Land</span><br>гайд для игроков</h1>
+    <p class="lead">Как зайти, как защитить постройки, говорить голосом и какие команды есть на сервере.</p>
+    <div class="join">
+      <div class="addr">
+        <div class="lbl"><span class="tag java">Java</span>Адрес сервера</div>
+        <div class="copyrow"><span class="v">185.9.145.109:34308</span><button class="copy" data-copy="185.9.145.109:34308">Копировать</button></div>
+      </div>
+      <div class="addr">
+        <div class="lbl"><span class="tag be">Bedrock</span>Телефон, планшет, консоль, Windows</div>
+        <div class="copyrow"><span class="v">185.9.145.109</span><button class="copy" data-copy="185.9.145.109">IP</button></div>
+        <div class="copyrow"><span class="v" style="font-size:15px;color:var(--muted)">порт <b style="color:var(--text)">19432</b></span><button class="copy" data-copy="19432">Порт</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="top">
+  <div class="wrap">
+    <div class="navin">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Поиск команды: дом, приват, сесть…" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips">
+      <a href="#start">Как зайти</a><a href="#login">Вход</a><a href="#basics">Основное</a><a href="#claims">Приват</a>
+      <a href="#teams">Команды</a><a href="#voice">Голос</a><a href="#graves">Могилы</a><a href="#sit">Сесть / лечь</a>
+      <a href="#shops">Торговцы</a><a href="#chat">Чат</a><a href="#images">Картинки</a><a href="#sort">Сортировка</a><a href="#rules">Лимиты</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="start" data-static>
+  <h2><span class="ic">🚀</span>Как зайти</h2>
+  <p class="sub">Сервер работает на версии <b>26.3</b>. Заходить можно и с Java, и с Bedrock.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="tag java">Java</span> ПК</h3>
+      <ol>
+        <li>Запусти Minecraft Java Edition версии <b>26.3</b>.</li>
+        <li><b>Сетевая игра → Добавить сервер</b>.</li>
+        <li>Адрес: <code>185.9.145.109:34308</code></li>
+        <li>Зайди и зарегистрируйся (см. «Вход»).</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3><span class="tag be">Bedrock</span> телефон и другие</h3>
+      <ol>
+        <li>Открой Minecraft → <b>Играть → Серверы</b>.</li>
+        <li>Пролистай вниз → <b>Добавить сервер</b>.</li>
+        <li>Адрес: <code>185.9.145.109</code>, порт: <code>19432</code>.</li>
+        <li>Пароль не нужен — вход по аккаунту Xbox.</li>
+      </ol>
+      <div class="note mint">У игроков с Bedrock перед ником стоит точка: <code>.Ник</code>. Пиши её в командах, например <code>/tpa .Ник</code>. В табе такие игроки помечены <b>[BE]</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="login">
+  <h2><span class="ic">🔑</span>Вход и пароль</h2>
+  <p class="sub">Java-игроки при первом входе придумывают пароль. Bedrock-игроков сервер пускает сам.</p>
+  <div class="cmds" data-group="Вход">
+    <div class="c"><div class="cmd">/register <i>пароль</i> <i>пароль</i><span class="alias">/reg</span></div><div class="d">Регистрация при первом входе. Пароль — 2 раза.</div></div>
+    <div class="c"><div class="cmd">/login <i>пароль</i><span class="alias">/l</span></div><div class="d">Войти. Если заходишь с того же IP в течение 30 минут — пароль не спросят.</div></div>
+    <div class="c"><div class="cmd">/changepassword <i>старый</i> <i>новый</i></div><div class="d">Сменить пароль.</div></div>
+    <div class="c"><div class="cmd">/logout</div><div class="d">Выйти из аккаунта.</div></div>
+  </div>
+  <div class="note">Не используй пароль от других игр и сайтов. Забыл пароль — напиши администратору.</div>
+</section>
+
+<section id="basics">
+  <h2><span class="ic">🏠</span>Основное: дома, телепорты, спавн</h2>
+  <p class="sub">Всё это есть в меню — напиши <code>/ce</code> (на телефоне так удобнее всего).</p>
+  <div class="cmds">
+    <div class="c"><div class="cmd">/ce<span class="alias">/core</span></div><div class="d">Меню со всеми основными функциями.</div></div>
+    <div class="c"><div class="cmd">/spawn</div><div class="d">Телепорт на спавн.</div></div>
+    <div class="c"><div class="cmd">/sethome <i>[название]</i></div><div class="d">Поставить дом там, где стоишь. Можно <b>2 дома</b>.</div></div>
+    <div class="c"><div class="cmd">/home <i>[название]</i><span class="alias">/h</span></div><div class="d">Телепорт домой.</div></div>
+    <div class="c"><div class="cmd">/homes</div><div class="d">Список твоих домов.</div></div>
+    <div class="c"><div class="cmd">/delhome <i>название</i></div><div class="d">Удалить дом.</div></div>
+    <div class="c"><div class="cmd">/tpa <i>ник</i></div><div class="d">Попросить телепорт к игроку.</div></div>
+    <div class="c"><div class="cmd">/tpahere <i>ник</i><span class="alias">/tphere</span></div><div class="d">Позвать игрока к себе.</div></div>
+    <div class="c"><div class="cmd">/tpaccept<span class="alias">/tpyes</span></div><div class="d">Принять запрос на телепорт (или нажми [Принять] в чате).</div></div>
+    <div class="c"><div class="cmd">/tpdeny<span class="alias">/tpno</span></div><div class="d">Отклонить запрос.</div></div>
+    <div class="c"><div class="cmd">/back</div><div class="d">Вернуться на место смерти или прошлого телепорта.</div></div>
+    <div class="c"><div class="cmd">/wild<span class="alias">/rtp</span></div><div class="d">Телепорт в случайное место в радиусе 3000 блоков. Раз в 30 секунд.</div></div>
+    <div class="c"><div class="cmd">/trash</div><div class="d">Мусорка — что положишь, удалится.</div></div>
+    <div class="c"><div class="cmd">/msg <i>ник</i> <i>текст</i><span class="alias">/tell, /w</span></div><div class="d">Личное сообщение.</div></div>
+  </div>
+  <div class="note">При телепорте 3 секунды стой на месте — если сдвинешься, телепорт отменится.</div>
+</section>
+
+<section id="claims">
+  <h2><span class="ic">🛡️</span>Приват (защита построек)</h2>
+  <p class="sub">Территория делится на чанки 16×16. Встань на чанк и напиши <code>/claim</code> — никто, кроме тебя и твоих друзей, не сможет там ломать, строить и открывать сундуки. Лимит — <b>64 чанка</b> (примерно 128×128 блоков).</p>
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="card">
+      <h3>Быстрый старт</h3>
+      <ol>
+        <li>Встань в центре своей базы.</li>
+        <li>Напиши <code>/claim radius 2</code> — заприватится квадрат 5×5 чанков вокруг.</li>
+        <li>Позови друга: <code>/claim member invite Ник</code>.</li>
+        <li>Всё остальное — в меню <code>/claim menu</code>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Полезно знать</h3>
+      <ul>
+        <li>Новые чанки должны примыкать к твоей территории.</li>
+        <li>Над экраном видно, чья это земля.</li>
+        <li>Если тебя нет на сервере <b>21 день</b> — приват удаляется.</li>
+        <li>С телефона меню открываются как удобные формы.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="group-title">Приват земли</div>
+  <div class="cmds">
+    <div class="c"><div class="cmd">/claim<span class="alias">/c</span></div><div class="d">Заприватить чанк, на котором стоишь.</div></div>
+    <div class="c"><div class="cmd">/claim radius <i>1-5</i></div><div class="d">Заприватить квадрат чанков вокруг себя.</div></div>
+    <div class="c"><div class="cmd">/claim auto</div><div class="d">Автоприват: чанки приватятся, пока ходишь. Ещё раз — выключить.</div></div>
+    <div class="c"><div class="cmd">/claim menu</div><div class="d">Главное меню привата: участники, настройки, точки, союзы.</div></div>
+    <div class="c"><div class="cmd">/claim info</div><div class="d">Чей это приват.</div></div>
+    <div class="c"><div class="cmd">/claim visible</div><div class="d">Показать / скрыть границы привата.</div></div>
+    <div class="c"><div class="cmd">/claim map</div><div class="d">Получить карту территорий — держи в руке и видишь чанки вокруг.</div></div>
+    <div class="c"><div class="cmd">/claim rename <i>название</i></div><div class="d">Переименовать приват.</div></div>
+    <div class="c"><div class="cmd">/claim color <i>цвет</i></div><div class="d">Цвет привата (например <code>pink</code> или <code>#FF7AC6</code>).</div></div>
+    <div class="c"><div class="cmd">/claim pvp <i>on/off</i></div><div class="d">Включить или выключить PvP в своём привате.</div></div>
+    <div class="c"><div class="cmd">/claim notify</div><div class="d">Вкл/выкл сообщения в чате при входе в чужой приват.</div></div>
+    <div class="c"><div class="cmd">/claim unstuck</div><div class="d">Застрял в чужом привате — выкинет на ничью землю.</div></div>
+    <div class="c"><div class="cmd">/unclaim<span class="alias">/uc</span></div><div class="d">Снять приват с чанка, где стоишь.</div></div>
+    <div class="c"><div class="cmd">/unclaim radius <i>1-5</i></div><div class="d">Снять приват с квадрата чанков.</div></div>
+    <div class="c"><div class="cmd">/unclaim all</div><div class="d">Снять весь приват (попросит подтвердить).</div></div>
+    <div class="c"><div class="cmd">/claim abandon</div><div class="d">Удалить приват целиком.</div></div>
+  </div>
+  <div class="group-title">Друзья в привате</div>
+  <div class="cmds">
+    <div class="c"><div class="cmd">/claim member invite <i>ник</i></div><div class="d">Пригласить игрока в свой приват (полноправный участник).</div></div>
+    <div class="c"><div class="cmd">/claim accept</div><div class="d">Принять приглашение в чужой приват.</div></div>
+    <div class="c"><div class="cmd">/claim deny</div><div class="d">Отклонить приглашение.</div></div>
+    <div class="c"><div class="cmd">/claim member kick <i>ник</i></div><div class="d">Исключить участника.</div></div>
+    <div class="c"><div class="cmd">/claim member list</div><div class="d">Список участников.</div></div>
+    <div class="c"><div class="cmd">/claim leave <i>название</i></div><div class="d">Выйти из чужого привата.</div></div>
+    <div class="c"><div class="cmd">/claim trust invite <i>ник</i></div><div class="d">Дать доступ без вступления (например, только открывать двери и сундуки).</div></div>
+    <div class="c"><div class="cmd">/claim trust accept</div><div class="d">Принять доступ.</div></div>
+    <div class="c"><div class="cmd">/claim trust remove <i>ник</i></div><div class="d">Забрать доступ.</div></div>
+    <div class="c"><div class="cmd">/claim ban <i>ник</i></div><div class="d">Не пускать игрока в свой приват.</div></div>
+    <div class="c"><div class="cmd">/claim unban <i>ник</i></div><div class="d">Снова пускать.</div></div>
+    <div class="c"><div class="cmd">/claim ally invite <i>название</i></div><div class="d">Предложить союз другому привату.</div></div>
+  </div>
+  <div class="group-title">Точки телепорта привата</div>
+  <div class="cmds">
+    <div class="c"><div class="cmd">/claim setwarp <i>название</i></div><div class="d">Поставить точку телепорта внутри своего привата.</div></div>
+    <div class="c"><div class="cmd">/claim setwarp <i>название</i> public</div><div class="d">Сделать точку общей — к тебе смогут телепортироваться все (удобно для магазина).</div></div>
+    <div class="c"><div class="cmd">/claim warp <i>название</i></div><div class="d">Телепорт на свою точку.</div></div>
+    <div class="c"><div class="cmd">/claim warp <i>ник:название</i></div><div class="d">Телепорт на общую точку игрока.</div></div>
+    <div class="c"><div class="cmd">/claim publicwarps</div><div class="d">Все общие точки сервера.</div></div>
+    <div class="c"><div class="cmd">/claim delwarp <i>название</i></div><div class="d">Удалить точку.</div></div>
+  </div>
+</section>
+
+<section id="teams">
+  <h2><span class="ic">👥</span>Команды игроков</h2>
+  <p class="sub">Объединяйтесь с друзьями: общий чат, дом команды, без урона по своим. Названия можно писать по-русски.</p>
+  <div class="cmds">
+    <div class="c"><div class="cmd">/team create <i>название</i></div><div class="d">Создать команду.</div></div>
+    <div class="c"><div class="cmd">/team invite <i>ник</i></div><div class="d">Пригласить игрока.</div></div>
+    <div class="c"><div class="cmd">/team join <i>название</i></div><div class="d">Вступить в команду (по приглашению или если она открыта).</div></div>
+    <div class="c"><div class="cmd">/team leave</div><div class="d">Покинуть команду.</div></div>
+    <div class="c"><div class="cmd">/team chat <i>текст</i></div><div class="d">Сообщение только своей команде. Без текста — переключить чат команды.</div></div>
+    <div class="c"><div class="cmd">/team sethome</div><div class="d">Поставить дом команды.</div></div>
+    <div class="c"><div class="cmd">/team home</div><div class="d">Телепорт в дом команды.</div></div>
+    <div class="c"><div class="cmd">/team info <i>[ник/команда]</i></div><div class="d">Информация о команде или игроке.</div></div>
+    <div class="c"><div class="cmd">/team kick <i>ник</i></div><div class="d">Выгнать из команды.</div></div>
+    <div class="c"><div class="cmd">/team promote <i>ник</i></div><div class="d">Повысить игрока (может приглашать и т.д.).</div></div>
+    <div class="c"><div class="cmd">/team open</div><div class="d">Открыть/закрыть вступление без приглашения.</div></div>
+    <div class="c"><div class="cmd">/team color <i>цвет</i></div><div class="d">Цвет названия команды.</div></div>
+    <div class="c"><div class="cmd">/team ally <i>команда</i></div><div class="d">Предложить союз другой команде.</div></div>
+    <div class="c"><div class="cmd">/team allychat <i>текст</i></div><div class="d">Сообщение союзникам.</div></div>
+    <div class="c"><div class="cmd">/team disband</div><div class="d">Распустить команду.</div></div>
+    <div class="c"><div class="cmd">/team help</div><div class="d">Все команды.</div></div>
+  </div>
+</section>
+
+<section id="voice">
+  <h2><span class="ic">🎙️</span>Голосовой чат</h2>
+  <p class="sub">Слышно тех, кто рядом в игре: чем дальше игрок, тем тише. Можно создавать группы и говорить на любом расстоянии.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="tag java">Java</span> через мод</h3>
+      <ol>
+        <li>Установи мод <b>Simple Voice Chat</b> (Fabric или NeoForge) для версии 26.3 — с Modrinth или CurseForge.</li>
+        <li>Зайди на сервер — голос подключится сам.</li>
+        <li><kbd>V</kbd> — меню голосового чата, <kbd>Caps Lock</kbd> — говорить (кнопки можно сменить в настройках мода).</li>
+      </ol>
+      <p>Нет мода? Можно говорить через браузер, как с телефона: напиши <code>/voice</code>.</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag be">Bedrock</span> через браузер</h3>
+      <ol>
+        <li>Зайди на сервер и напиши <code>/voice</code>.</li>
+        <li>Открой ссылку из сообщения в браузере телефона.</li>
+        <li>Введи 8-значный код из игры и разреши микрофон.</li>
+        <li>Не закрывай вкладку — говори, переключаясь обратно в игру.</li>
+      </ol>
+      <div class="note">Android: если голос пропадает, разреши браузеру работать без ограничения батареи. iPhone может отключать микрофон в фоне.</div>
+    </div>
+  </div>
+  <div class="cmds" style="margin-top:14px">
+    <div class="c"><div class="cmd">/voice</div><div class="d">Подключить голос в браузере: код, ссылка, группы, настройки.</div></div>
+    <div class="c"><div class="cmd">/voice sessions</div><div class="d">Твои подключённые устройства.</div></div>
+    <div class="c"><div class="cmd">/voicechat</div><div class="d">Команды мода Simple Voice Chat (для Java).</div></div>
+  </div>
+</section>
+
+<section id="graves">
+  <h2><span class="ic">🪦</span>Могилы</h2>
+  <div class="card">
+    <p>Когда погибаешь, вещи и <b>весь опыт</b> не падают на землю, а остаются в могиле с твоей головой. В чат придут координаты.</p>
+    <ul>
+      <li>Могила стоит <b>30 минут</b> — потом вещи выпадут на землю.</li>
+      <li>Открыть могилу может <b>любой игрок</b>, так что не тяни.</li>
+      <li><kbd>Shift</kbd> + ПКМ по могиле — забрать всё сразу, броня наденется сама.</li>
+      <li><code>/back</code> — вернуться на место смерти.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sit">
+  <h2><span class="ic">🪑</span>Сесть, лечь, ползти</h2>
+  <p class="sub">Для РП и уюта. Чтобы сесть на ступеньку, полублок или ковёр — нажми по нему <b>пустой рукой</b>. Встать — присесть (<kbd>Shift</kbd>).</p>
+  <div class="cmds">
+    <div class="c"><div class="cmd">/sit</div><div class="d">Сесть на любой блок.</div></div>
+    <div class="c"><div class="cmd">/lay</div><div class="d">Лечь.</div></div>
+    <div class="c"><div class="cmd">/bellyflop</div><div class="d">Лечь на живот.</div></div>
+    <div class="c"><div class="cmd">/legsup</div><div class="d">Лечь на спину, ноги вверх.</div></div>
+    <div class="c"><div class="cmd">/crawl</div><div class="d">Ползти (пролезать в щели в 1 блок).</div></div>
+    <div class="c"><div class="cmd">/spin</div><div class="d">Крутиться на месте.</div></div>
+  </div>
+  <div class="note mint">Можно сесть на другого игрока — нажми по нему пустой рукой. Не хочешь, чтобы на тебя садились: <code>/sit playertoggle</code>.</div>
+</section>
+
+<section id="shops">
+  <h2><span class="ic">🧑‍🌾</span>Торговцы (магазины игроков)</h2>
+  <p class="sub">Поставь жителя-торговца, который продаёт твои товары из сундука, пока тебя нет. Максимум <b>2 торговца</b> на игрока.</p>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Рецепт «Торговца» (верстак)</h3>
+    <div class="recipe">
+      <div class="cgrid">
+        <div class="slot"><span>💚</span>Изумруд</div><div class="slot"><span>🟨</span>Золотой блок</div><div class="slot"><span>💚</span>Изумруд</div>
+        <div class="slot"><span>📕</span>Книга</div><div class="slot"><span>📦</span>Сундук</div><div class="slot"><span>📕</span>Книга</div>
+        <div class="slot"><span>💚</span>Изумруд</div><div class="slot"><span>📖</span>Кафедра</div><div class="slot"><span>💚</span>Изумруд</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="result"><span>🥚</span>Торговец</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Как поставить</h3>
+      <ol>
+        <li>Поставь сундук и положи туда товар.</li>
+        <li>Возьми «Торговца» в руку, смотри в воздух: ЛКМ/ПКМ — выбрать тип магазина, <kbd>Shift</kbd> + клик — выбрать внешний вид.</li>
+        <li>Нажми ПКМ по сундуку.</li>
+        <li>Нажми ПКМ по блоку рядом — появится торговец.</li>
+        <li>Откроется редактор: положи товар и цену. Готово!</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Типы магазинов</h3>
+      <ul>
+        <li><b>Продажа</b> — торговец продаёт вещи из твоего сундука.</li>
+        <li><b>Скупка</b> — покупает у игроков, оплата из сундука.</li>
+        <li><b>Обмен</b> — меняет одни вещи на другие.</li>
+        <li><b>Книги</b> — продаёт копии книги.</li>
+      </ul>
+      <p><kbd>Shift</kbd> + ПКМ по своему торговцу — изменить товары, имя, удалить. Выручка складывается в сундук.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chat">
+  <h2><span class="ic">💬</span>Фишки чата</h2>
+  <p class="sub">Напиши эти слова прямо в сообщении — они превратятся в интерактивные вставки. На Java можно навести мышку и посмотреть подробности.</p>
+  <div class="cmds">
+    <div class="c"><div class="cmd">[item]</div><div class="d">Показать предмет в руке (похвастаться находкой).</div></div>
+    <div class="c"><div class="cmd">[inv]</div><div class="d">Показать свой инвентарь.</div></div>
+    <div class="c"><div class="cmd">[ender]</div><div class="d">Показать эндер-сундук.</div></div>
+    <div class="c"><div class="cmd">[pos]</div><div class="d">Вставить свои координаты.</div></div>
+    <div class="c"><div class="cmd">[ping]</div><div class="d">Показать свой пинг.</div></div>
+    <div class="c"><div class="cmd">[time]</div><div class="d">Реальное время сервера.</div></div>
+    <div class="c"><div class="cmd">[gametime]</div><div class="d">Время в игре.</div></div>
+    <div class="c"><div class="cmd"><i>ник</i> в сообщении</div><div class="d">Упоминание — игрок услышит звук и увидит уведомление.</div></div>
+  </div>
+</section>
+
+<section id="images">
+  <h2><span class="ic">🖼️</span>Картинки на картах</h2>
+  <p class="sub">Повесь в рамки любую картинку из интернета: постер, вывеску, фото для РП-дома. До <b>10 картинок</b> на игрока.</p>
+  <div class="card" style="margin-bottom:14px">
+    <ol>
+      <li>Возьми пустые карты: по одной на каждую клетку картинки (для 2×2 — 4 карты).</li>
+      <li>Напиши <code>/imageframe create <i>название</i> <i>ссылка</i> <i>ширина</i> <i>высота</i></code></li>
+      <li>Получишь карты с картинкой — повесь их в рамки по порядку.</li>
+    </ol>
+    <div class="note">Ссылка должна вести прямо на файл картинки (заканчиваться на .png, .jpg, .gif). Удобно загружать на imgur или в Discord.</div>
+  </div>
+  <div class="cmds">
+    <div class="c"><div class="cmd">/imageframe create <i>название ссылка ширина высота</i><span class="alias">/if</span></div><div class="d">Создать картинку.</div></div>
+    <div class="c"><div class="cmd">/imageframe list</div><div class="d">Твои картинки.</div></div>
+    <div class="c"><div class="cmd">/imageframe delete <i>название</i></div><div class="d">Удалить картинку.</div></div>
+    <div class="c"><div class="cmd">/imageframe info <i>название</i></div><div class="d">Информация о картинке.</div></div>
+  </div>
+</section>
+
+<section id="sort">
+  <h2><span class="ic">🗃️</span>Сортировка сундуков</h2>
+  <div class="card">
+    <ul>
+      <li><b>Java:</b> <kbd>Shift</kbd> + клик или двойной клик по пустой ячейке — сундук или инвентарь отсортируются.</li>
+      <li><b>Bedrock и всем, кто хочет автоматически:</b> напиши <code>/chestsort</code> и включи автосортировку — сундуки будут сортироваться сами при открытии.</li>
+    </ul>
+  </div>
+  <div class="cmds" style="margin-top:10px">
+    <div class="c"><div class="cmd">/chestsort</div><div class="d">Настройки сортировки (вкл/выкл автосортировку).</div></div>
+  </div>
+</section>
+
+<section id="rules" data-static>
+  <h2><span class="ic">📏</span>Лимиты и правила мира</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">5000</div><div class="t">блоков от спавна — граница мира</div></div>
+    <div class="stat"><div class="n">64</div><div class="t">чанка привата на игрока</div></div>
+    <div class="stat"><div class="n">21 день</div><div class="t">без входа — приват удаляется</div></div>
+    <div class="stat"><div class="n">2</div><div class="t">дома на игрока</div></div>
+    <div class="stat"><div class="n">30 мин</div><div class="t">живёт могила</div></div>
+    <div class="stat"><div class="n">2</div><div class="t">торговца на игрока</div></div>
+    <div class="stat"><div class="n">10</div><div class="t">картинок на игрока</div></div>
+    <div class="stat"><div class="n">PvP</div><div class="t">включено, в своём привате можно выключить</div></div>
+  </div>
+  <div class="note" style="margin-top:14px">Все действия с блоками записываются — гриферство легко найти и откатить. Играем дружно 💜</div>
+</section>
+
+<div id="nores">Ничего не нашлось 🙀 Попробуй другое слово.</div>
+</main>
+
+<footer>AniCat Land · гайд для игроков · вопросы — администратору сервера</footer>
+<button class="totop" id="totop" aria-label="Наверх">↑</button>
+
+<script>
+// copy buttons
+function copyText(t,btn){
+  const done=()=>{const o=btn.textContent;btn.textContent='Скопировано';btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1400)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done).catch(()=>fallback())}else fallback();
+  function fallback(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}
+}
+document.querySelectorAll('.copy[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,b)));
+
+// add copy button to each command row (copies the base command)
+document.querySelectorAll('.c').forEach(row=>{
+  const cmdEl=row.querySelector('.cmd'); if(!cmdEl) return;
+  const raw=cmdEl.childNodes[0].textContent.trim();
+  if(!raw.startsWith('/')) { row.style.gridTemplateColumns=''; }
+  const b=document.createElement('button'); b.className='copy'; b.textContent='⧉'; b.title='Копировать';
+  b.addEventListener('click',()=>copyText(raw.startsWith('/')?raw+' ':raw,b));
+  row.appendChild(b);
+});
+
+// search
+const q=document.getElementById('q'), nores=document.getElementById('nores');
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+q.addEventListener('input',()=>{
+  const v=norm(q.value.trim()); let any=false;
+  document.querySelectorAll('main section').forEach(sec=>{
+    const rows=sec.querySelectorAll('.c');
+    if(!v){sec.classList.remove('hidden');rows.forEach(r=>r.classList.remove('hidden'));sec.querySelectorAll('.card,.grid2,.note,.sub,.stats,.group-title').forEach(e=>e.classList.remove('hidden'));any=true;return}
+    let hit=0;
+    rows.forEach(r=>{const m=norm(r.textContent).includes(v);r.classList.toggle('hidden',!m);if(m)hit++});
+    const titleHit=norm(sec.querySelector('h2').textContent).includes(v);
+    if(titleHit){rows.forEach(r=>r.classList.remove('hidden'));hit=Math.max(hit,1)}
+    const cardHit=[...sec.querySelectorAll('.card')].some(c=>norm(c.textContent).includes(v));
+    sec.querySelectorAll('.card,.grid2,.note,.sub,.stats,.group-title').forEach(e=>e.classList.toggle('hidden',!(titleHit||cardHit)));
+    const show=hit>0||titleHit||cardHit;
+    sec.classList.toggle('hidden',!show); if(show) any=true;
+  });
+  nores.style.display=any?'none':'block';
+});
+
+// to top
+const tt=document.getElementById('totop');
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600));
+tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
