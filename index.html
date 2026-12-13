@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AniCat Land — гайд для игроков</title>
+<title>AniCat Land — путеводитель по серверу</title>
 <meta name="description" content="Как зайти на AniCat Land, команды и возможности сервера.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +48,9 @@ h1 .grad{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-bac
 .copy:hover{border-color:var(--violet)}
 .copy.ok{border-color:var(--mint);color:var(--mint)}
 
+.addr .hint{margin:8px 0 0;color:var(--dim);font-size:13px}
+.joinbtn{display:block;text-align:center;margin:10px 0 4px;padding:11px 14px;border-radius:12px;text-decoration:none;font-weight:700;color:#1a1030;background:linear-gradient(90deg,var(--pink),var(--violet))}
+.joinbtn:hover{filter:brightness(1.08)}
 /* nav */
 nav.top{position:sticky;top:0;z-index:20;background:rgba(15,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .navin{display:flex;gap:10px;align-items:center;padding:10px 0}
@@ -122,18 +125,20 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 <header class="hero">
   <div class="paws"></div>
   <div class="wrap">
-    <span class="badge"><span class="dot"></span>Java и Bedrock · можно играть с телефона</span>
-    <h1><span class="grad">AniCat Land</span><br>гайд для игроков</h1>
-    <p class="lead">Как зайти, как защитить постройки и какие команды есть на сервере.</p>
+    <span class="badge"><span class="dot"></span>Компьютеры и телефоны — в одном мире</span>
+    <h1><span class="grad">AniCat Land</span><br>путеводитель по серверу</h1>
+    <p class="lead">Наш мир Minecraft, где каждый найдёт себе занятие: строй уютный дом, исследуй новые земли и объединяйся с другими игроками.</p>
     <div class="join">
       <div class="addr">
-        <div class="lbl"><span class="tag java">Java</span>Адрес сервера</div>
+        <div class="lbl"><span class="tag java">Java</span>26.3 · можно с Fabric</div>
         <div class="copyrow"><span class="v">185.9.145.109:34308</span><button class="copy" data-copy="185.9.145.109:34308">Копировать</button></div>
+        <p class="hint">Лицензия Minecraft не нужна</p>
       </div>
       <div class="addr">
-        <div class="lbl"><span class="tag be">Bedrock</span>Телефон, планшет, консоль, Windows</div>
-        <div class="copyrow"><span class="v">185.9.145.109</span><button class="copy" data-copy="185.9.145.109">IP</button></div>
-        <div class="copyrow"><span class="v" style="font-size:15px;color:var(--muted)">порт <b style="color:var(--text)">19432</b></span><button class="copy" data-copy="19432">Порт</button></div>
+        <div class="lbl"><span class="tag be">Bedrock</span>Телефон, планшет · 26.50–26.70</div>
+        <a class="joinbtn" href="https://citrusquasar.wdn.gg/" target="_blank" rel="noopener">🔗 Подключиться в один клик</a>
+        <div class="copyrow"><span class="v">citrusquasar.wdn.gg</span><button class="copy" data-copy="citrusquasar.wdn.gg">Адрес</button></div>
+        <div class="copyrow"><span class="v" style="font-size:15px;color:var(--muted)">порт <b style="color:var(--text)">443</b></span><button class="copy" data-copy="443">Порт</button></div>
       </div>
     </div>
   </div>
@@ -159,25 +164,29 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 
 <section id="start" data-static>
   <h2><span class="ic">🚀</span>Как зайти</h2>
-  <p class="sub">Сервер работает на версии <b>26.3</b>. Заходить можно и с Java, и с Bedrock.</p>
+  <p class="sub">Играй с друзьями с любого устройства: игроки с компьютеров и телефонов находятся в одном мире.</p>
   <div class="grid2">
     <div class="card">
-      <h3><span class="tag java">Java</span> ПК</h3>
+      <h3>🖥 <span class="tag java">Java</span> с компьютера</h3>
+      <p>Версия <b>26.3</b>, можно играть с модами на Fabric. Лицензия не нужна.</p>
       <ol>
-        <li>Запусти Minecraft Java Edition версии <b>26.3</b>.</li>
-        <li><b>Сетевая игра → Добавить сервер</b>.</li>
+        <li>Запусти Minecraft.</li>
+        <li>Открой <b>Сетевая игра → Добавить сервер</b>.</li>
+        <li>Название: <code>AniCat Land</code></li>
         <li>Адрес: <code>185.9.145.109:34308</code></li>
         <li>Зайди и зарегистрируйся (см. «Вход»).</li>
       </ol>
     </div>
     <div class="card">
-      <h3><span class="tag be">Bedrock</span> телефон и другие</h3>
-      <ol>
-        <li>Открой Minecraft → <b>Играть → Серверы</b>.</li>
-        <li>Пролистай вниз → <b>Добавить сервер</b>.</li>
-        <li>Адрес: <code>185.9.145.109</code>, порт: <code>19432</code>.</li>
-        <li>Пароль не нужен — вход по аккаунту Xbox.</li>
-      </ol>
+      <h3>📱 <span class="tag be">Bedrock</span> с телефона</h3>
+      <p>Bedrock / Pocket Edition версий <b>26.50–26.70</b>. Пароль не нужен — вход по аккаунту Xbox.</p>
+      <p><b>Самый простой способ</b> — открыть ссылку: <a href="https://citrusquasar.wdn.gg/" target="_blank" rel="noopener">citrusquasar.wdn.gg</a></p>
+      <p>Или добавь сервер вручную: <b>Играть → Серверы → Добавить сервер</b>.</p>
+      <ul>
+        <li>Название: <code>AniCat Land</code></li>
+        <li>Адрес: <code>citrusquasar.wdn.gg</code>, порт: <code>443</code></li>
+      </ul>
+      <div class="note">Если основной адрес не работает — запасной: <code>185.9.145.109</code>, порт <code>19432</code>.</div>
       <div class="note mint">У игроков с Bedrock перед ником стоит точка: <code>.Ник</code>. Пиши её в командах, например <code>/tpa .Ник</code>. В табе такие игроки помечены <b>[BE]</b>.</div>
     </div>
   </div>
@@ -425,6 +434,8 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
   <h2><span class="ic">📏</span>Лимиты и правила мира</h2>
   <div class="stats">
     <div class="stat"><div class="n">5000</div><div class="t">блоков от спавна — граница мира</div></div>
+    <div class="stat"><div class="n">8</div><div class="t">чанков — прорисовка и симуляция</div></div>
+    <div class="stat"><div class="n">300–3000</div><div class="t">блоков от спавна — /rtp</div></div>
     <div class="stat"><div class="n">64</div><div class="t">чанка привата на игрока</div></div>
     <div class="stat"><div class="n">21 день</div><div class="t">без входа — приват удаляется</div></div>
     <div class="stat"><div class="n">2</div><div class="t">дома на игрока</div></div>
@@ -433,13 +444,14 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
     <div class="stat"><div class="n">10</div><div class="t">картинок на игрока</div></div>
     <div class="stat"><div class="n">PvP</div><div class="t">включено, в своём привате можно выключить</div></div>
   </div>
+  <div class="note mint" style="margin-top:14px">Запрещены зелья яда и моментального урона. Раздатчики не стреляют огненными шарами, не поджигают и не выливают лаву.</div>
   <div class="note" style="margin-top:14px">Все действия с блоками записываются — гриферство легко найти и откатить. Играем дружно 💜</div>
 </section>
 
 <div id="nores">Ничего не нашлось 🙀 Попробуй другое слово.</div>
 </main>
 
-<footer>AniCat Land · гайд для игроков · вопросы — администратору сервера</footer>
+<footer>AniCat Land · путеводитель по серверу · следи за новостями в нашем канале</footer>
 <button class="totop" id="totop" aria-label="Наверх">↑</button>
 
 <script>
